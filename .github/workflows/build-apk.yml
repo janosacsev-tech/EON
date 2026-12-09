@@ -45,12 +45,15 @@ jobs:
             npx --yes cap add android
           fi
 
-      - name: Appikonok generálása a gyökérben lévő logo.jpg fájl from
+      - name: Appikonok generálása a gyökérben lévő logo.jpg fájlból
         run: |
           if [ -f "logo.jpg" ]; then
-            npx --yes @capacitor/assets generate --android --iconPath "logo.jpg" --iconBackgroundColor '#0b2d5c' --iconBackgroundColorDark '#0b2d5c'
+            mkdir -p assets
+            cp logo.jpg assets/icon.jpg
+            npx --yes @capacitor/assets generate --android --iconBackgroundColor '#0b2d5c' --iconBackgroundColorDark '#0b2d5c'
           else
-            echo "Figyelem: nem található a logo.jpg fájl a gyökérkönyvtárban."
+            echo "Hiba: a logo.jpg nem található a gyökérkönyvtárban."
+            exit 1
           fi
 
       - name: Capacitor szinkronizálás
