@@ -39,12 +39,22 @@ jobs:
       - name: Függőségek telepítése
         run: npm install
 
-      - name: Android projekt létrehozása és szinkronizálása
+      - name: Android projekt létrehozása
         run: |
           if [ ! -d "android" ]; then
-            npx cap add android
+            npx --yes cap add android
           fi
-          npx cap sync android
+
+      - name: Appikonok generálása a gyökérben lévő logo.jpg fájl from
+        run: |
+          if [ -f "logo.jpg" ]; then
+            npx --yes @capacitor/assets generate --android --iconPath "logo.jpg" --iconBackgroundColor '#0b2d5c' --iconBackgroundColorDark '#0b2d5c'
+          else
+            echo "Figyelem: nem található a logo.jpg fájl a gyökérkönyvtárban."
+          fi
+
+      - name: Capacitor szinkronizálás
+        run: npx --yes cap sync android
 
       - name: Debug APK fordítása
         run: |
