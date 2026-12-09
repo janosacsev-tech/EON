@@ -1,0 +1,12 @@
+{
+  "appId": "hu.merohelyi.kozpont",
+  "appName": "Mérőhelyi Központ",
+  "webDir": "www",
+  "server": {
+    "url": "IDE_JON_A_SAJAT_WEBAPP_EXEC_LINKED",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
