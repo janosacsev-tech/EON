@@ -3,7 +3,7 @@
   "appName": "Mérőhelyi Központ",
   "webDir": "www",
   "server": {
-    "url": "IDE_JON_A_SAJAT_WEBAPP_EXEC_LINKED",
+    "url": "https://script.google.com/macros/s/AKfycbzeqtgFhweHCVjz-cBntG_NLMvG8NLaP_YwnRk5CXso_byHiQiLhL1GliGAuPpXGPd-Pw/exec",
     "cleartext": false
   },
   "android": {
